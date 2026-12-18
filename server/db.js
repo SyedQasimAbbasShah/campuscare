@@ -3,9 +3,17 @@ require('dotenv').config({ quiet: true });
 const { Pool } = require('pg');
 
 // Either use one DATABASE_URL, or the separate DB_* values from .env
+const useUrl = Boolean(process.env.DATABASE_URL);
+const isLocalUrl = useUrl && /@(localhost|127\.0\.0\.1)(:|\/|$)/.test(process.env.DATABASE_URL);
+const disableSsl = useUrl && /[?&]sslmode=disable\b/i.test(process.env.DATABASE_URL);
+
 const pool = new Pool(
-  process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL, max: 10 }
+  useUrl
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ...(isLocalUrl || disableSsl ? {} : { ssl: { rejectUnauthorized: false } }),
+        max: process.env.VERCEL ? 5 : 10
+      }
     : {
         host: process.env.DB_HOST,
         port: process.env.DB_PORT,

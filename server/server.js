@@ -5,9 +5,11 @@ const path = require('path');
 
 // Fail early with a clear message if the .env file is incomplete
 const required = process.env.DATABASE_URL ? ['JWT_SECRET'] : ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'];
-for (const name of required) {
-  if (!process.env[name]) {
-    console.error(`Missing ${name} in .env file. Copy .env.example to .env and fill it in.`);
+const missingEnv = required.filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  const msg = `Missing ${missingEnv.join(', ')} in environment variables. Copy .env.example to .env (or set them in Vercel) and fill them in.`;
+  console.error(msg);
+  if (require.main === module) {
     process.exit(1);
   }
 }
@@ -17,7 +19,15 @@ const PORT = process.env.PORT || 3000;
 
 // --- Middleware ---------------------------------------------------
 app.use(express.json());                                   // reads JSON request bodies
-app.use(express.static(path.join(__dirname, '..', 'public'))); // the frontend
+app.use(express.static(path.join(__dirname, '..', 'public'))); // the frontend (used locally; Vercel serves public/ via CDN)
+
+// Clear JSON error on serverless deploys if env vars are missing
+app.use('/api', (req, res, next) => {
+  if (missingEnv.length > 0) {
+    return res.status(500).json({ message: `Server configuration incomplete: missing ${missingEnv.join(', ')}.` });
+  }
+  next();
+});
 
 // --- API routes ---------------------------------------------------
 app.use('/api/auth', require('./routes/auth'));
@@ -54,4 +64,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Something went wrong on the server.' });
 });
 
-app.listen(PORT, () => console.log(`CampusCare running at http://localhost:${PORT}`));
+// Start HTTP server only when run directly (e.g. `npm start`);
+// Vercel imports the exported Express app as a serverless handler.
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`CampusCare running at http://localhost:${PORT}`));
+}
+
+module.exports = app;
