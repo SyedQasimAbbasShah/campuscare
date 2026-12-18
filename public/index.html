@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare - University Complaint Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="hero-badge">🎓 Smart university complaint management</span>
+        <h1>Report problems. <em>Track every step.</em> Get them solved.</h1>
+        <p>CampusCare is one place for students to report campus issues, for staff to fix them, and for administrators to keep everything on track.</p>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="/register.html">Get started free</a>
+          <a class="btn btn-outline" href="/login.html">Login</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-card a">
+          <div class="row"><strong>CMP-2026-00125</strong><span class="badge status-In-Progress">In Progress</span></div>
+          <small>Wi-Fi not working in CS Lab</small>
+          <div class="mock-bar"><i></i></div>
+        </div>
+        <div class="mock-card b">
+          <div class="row"><strong>🔔 Notification</strong></div>
+          <small>Your complaint was assigned to IT.</small>
+        </div>
+        <div class="mock-card c">
+          <div class="row"><strong>⭐ Feedback</strong><span class="stars-static">★★★★★</span></div>
+          <small>Resolved in 2 days</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip"><div class="container"><div class="box" id="liveStats">
+    <div><div class="num" id="sTotal">-</div><div class="lbl">Complaints filed</div></div>
+    <div><div class="num" id="sResolved">-</div><div class="lbl">Resolved</div></div>
+    <div><div class="num" id="sDepts">-</div><div class="lbl">Departments</div></div>
+    <div><div class="num" id="sStudents">-</div><div class="lbl">Students</div></div>
+  </div></div></div>
+
+  <section class="section">
+    <div class="container">
+      <h2>Everything you need to manage campus complaints</h2>
+      <p class="lead">From the first report to the final feedback, every step is recorded and visible.</p>
+      <div class="feature-grid">
+        <div class="feature"><div class="icon">📝</div><h3>Easy Submission</h3><p class="muted">Describe the problem, add a photo as evidence and submit in a minute.</p></div>
+        <div class="feature"><div class="icon">🔎</div><h3>Live Tracking</h3><p class="muted">Every complaint gets a unique ID and a full status history.</p></div>
+        <div class="feature"><div class="icon">🤖</div><h3>Smart Classification</h3><p class="muted">The system suggests the category, department and priority from your description.</p></div>
+        <div class="feature"><div class="icon">🔔</div><h3>Notifications</h3><p class="muted">Get notified when your complaint is assigned, updated or resolved.</p></div>
+        <div class="feature"><div class="icon">⭐</div><h3>Feedback</h3><p class="muted">Rate how your complaint was handled to help improve services.</p></div>
+        <div class="feature"><div class="icon">📊</div><h3>Admin Analytics</h3><p class="muted">Dashboards show pending work, busy departments and monthly trends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="container">
+      <h2>How it works</h2>
+      <p class="lead">Three simple steps from problem to solution.</p>
+      <div class="steps">
+        <div class="step"><h3>Submit</h3><p class="muted">A student logs in and files a complaint.</p></div>
+        <div class="step"><h3>Assign &amp; Fix</h3><p class="muted">The admin assigns it and staff update the status.</p></div>
+        <div class="step"><h3>Resolve &amp; Rate</h3><p class="muted">The student is notified and gives feedback.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="cta">
+    <h2>Ready to make your campus better?</h2>
+    <p>Create your free student account and submit your first complaint in a minute.</p>
+    <a class="btn btn-white" href="/register.html">Create account</a>
+  </div></div>
+
+  <div id="siteFooter"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/public.js"></script>
+  <script>
+    // These numbers are read live from the PostgreSQL database
+    fetch('/api/public/stats').then((r) => r.json()).then((s) => {
+      document.getElementById('sTotal').textContent = s.total;
+      document.getElementById('sResolved').textContent = s.resolved;
+      document.getElementById('sDepts').textContent = s.departments;
+      document.getElementById('sStudents').textContent = s.students;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

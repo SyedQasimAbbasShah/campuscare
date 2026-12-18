@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - CampusCare</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <div class="auth-wrap">
+    <div class="card auth-card wide">
+      <div class="auth-logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div>
+      <h1>Create student account</h1>
+      <p class="muted" style="text-align:center">Staff accounts are created by the administrator.</p>
+      <div id="alert" class="alert alert-error hidden"></div>
+      <form id="registerForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="name">Full name *</label><input type="text" id="name"></div>
+          <div class="form-group"><label for="email">Email *</label><input type="email" id="email"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="password">Password * (min 6)</label><input type="password" id="password"></div>
+          <div class="form-group"><label for="confirm">Confirm password *</label><input type="password" id="confirm"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="registration_no">Registration no. *</label>
+            <input type="text" id="registration_no" placeholder="FA23-BCS-001"></div>
+          <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="0300-1234567"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="department">Your department *</label>
+            <input type="text" id="department" placeholder="Computer Science"></div>
+          <div class="form-group"><label for="semester">Semester *</label>
+            <select id="semester"><option value="">Select</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Register</button>
+      </form>
+      <p style="text-align:center;margin-top:1rem">Already registered? <a href="/login.html">Login</a></p>
+    </div>
+  </div>
+  <div id="siteFooter"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/public.js"></script>
+  <script>
+    const form = document.getElementById('registerForm');
+    const alertBox = document.getElementById('alert');
+    const val = (id) => document.getElementById(id).value.trim();
+
+    function showError(message) {
+      alertBox.textContent = message;
+      alertBox.classList.remove('hidden');
+    }
+
+    // If the admin closed registration, tell the visitor right away
+    fetch('/api/public/settings').then((r) => r.json()).then((s) => {
+      if (!s.allow_registration) {
+        form.classList.add('hidden');
+        showError('Registration is currently closed by the administrator.');
+      }
+    }).catch(() => {});
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      alertBox.classList.add('hidden');
+
+      // Client-side validation
+      const errors = [];
+      if (val('name').length < 2) errors.push('Enter your full name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) errors.push('Enter a valid email.');
+      if (document.getElementById('password').value.length < 6) errors.push('Password must be at least 6 characters.');
+      if (document.getElementById('password').value !== document.getElementById('confirm').value) errors.push('Passwords do not match.');
+      if (!val('registration_no')) errors.push('Registration number is required.');
+      if (!val('department')) errors.push('Department is required.');
+      if (!val('semester')) errors.push('Select your semester.');
+      if (errors.length) return showError(errors.join(' '));
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      try {
+        const data = await api('POST', '/auth/register', {
+          name: val('name'), email: val('email'),
+          password: document.getElementById('password').value,
+          registration_no: val('registration_no'), phone: val('phone'),
+          department: val('department'), semester: val('semester')
+        });
+        Auth.save(data.token, data.user);          // log the new student in
+        location.href = '/app.html#/dashboard';
+      } catch (err) {
+        showError(err.message);
+        btn.disabled = false; btn.textContent = 'Register';
+      }
+    });
+  </script>
+</body>
+</html>

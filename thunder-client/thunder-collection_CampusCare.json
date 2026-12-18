@@ -1,0 +1,831 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "CampusCare",
+  "dateExported": "2026-12-18T09:54:00.968Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "1 Auth  (login saves the token automatically)",
+      "containerId": "",
+      "created": "2026-12-18T09:54:00.968Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "9744ddd9-f90b-473e-bf5e-f13a8595b3bb",
+      "name": "2 Public and Meta",
+      "containerId": "",
+      "created": "2026-12-18T09:54:00.968Z",
+      "sortNum": 100000
+    },
+    {
+      "_id": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "3 Complaints",
+      "containerId": "",
+      "created": "2026-12-18T09:54:00.968Z",
+      "sortNum": 150000
+    },
+    {
+      "_id": "be9fd9f6-d063-4da1-bf5b-70421018f78b",
+      "name": "4 Notifications",
+      "containerId": "",
+      "created": "2026-12-18T09:54:00.968Z",
+      "sortNum": 240000
+    },
+    {
+      "_id": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "5 Admin  (login as admin first)",
+      "containerId": "",
+      "created": "2026-12-18T09:54:00.968Z",
+      "sortNum": 280000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "fed0f422-7a15-477f-acbe-966edf109e50",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Login - Admin",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@campuscare.edu\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4b801579-dbcb-493d-add3-7bd47544a2d1",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Login - Staff (IT)",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"ahmed@campuscare.edu\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ea059897-56b3-4648-a567-4c19d35797e3",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Login - Student",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"ayesha@student.edu\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "6743ed57-755c-473f-be04-6c3174916583",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Register new student",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test@student.edu\",\n  \"password\": \"secret123\",\n  \"registration_no\": \"FA25-BCS-099\",\n  \"department\": \"Computer Science\",\n  \"semester\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "20a722a6-e03e-48d0-9542-ead73f6adffe",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Get my profile",
+      "url": "{{baseUrl}}/auth/me",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "0394fbb3-37f6-4e26-bbeb-ce11a89a61e4",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Update profile (student)",
+      "url": "{{baseUrl}}/auth/profile",
+      "method": "PUT",
+      "sortNum": 80000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Ayesha Khan\",\n  \"phone\": \"0301-1111111\",\n  \"academic_department\": \"Computer Science\",\n  \"semester\": 5\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "539ffd35-1ab5-45bf-9e56-06b9878e8231",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "6bcac14d-57d4-4f6b-94cc-bee08d86964a",
+      "name": "Change password",
+      "url": "{{baseUrl}}/auth/password",
+      "method": "PUT",
+      "sortNum": 90000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"current_password\": \"password123\",\n  \"new_password\": \"newpass123\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "50a2f721-4a3a-43a8-a85c-8c8a55550e38",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "9744ddd9-f90b-473e-bf5e-f13a8595b3bb",
+      "name": "Public settings",
+      "url": "{{baseUrl}}/public/settings",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "f3d35046-814d-463d-9e12-36707aecbbd1",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "9744ddd9-f90b-473e-bf5e-f13a8595b3bb",
+      "name": "Public stats (home page numbers)",
+      "url": "{{baseUrl}}/public/stats",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "eed4c066-09e8-4cae-89e2-070f5547ab9e",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "9744ddd9-f90b-473e-bf5e-f13a8595b3bb",
+      "name": "Categories and departments",
+      "url": "{{baseUrl}}/meta",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "69629700-2261-439a-b6d4-8749bb9c1682",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "9744ddd9-f90b-473e-bf5e-f13a8595b3bb",
+      "name": "Smart classify",
+      "url": "{{baseUrl}}/classify",
+      "method": "POST",
+      "sortNum": 140000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Wi-Fi down\",\n  \"description\": \"The Wi-Fi is not working in the computer lab.\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "70352519-5554-471b-9143-ce486be230ae",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Create complaint (student) - pick a file in Body > Form > evidence",
+      "url": "{{baseUrl}}/complaints",
+      "method": "POST",
+      "sortNum": 160000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "title",
+            "value": "Projector not working"
+          },
+          {
+            "name": "description",
+            "value": "The projector in Room 5 shows a blank screen."
+          },
+          {
+            "name": "location",
+            "value": "Block B, Room 5"
+          },
+          {
+            "name": "priority",
+            "value": "Medium"
+          },
+          {
+            "name": "category_id",
+            "value": "2"
+          }
+        ],
+        "files": [
+          {
+            "name": "evidence",
+            "value": ""
+          }
+        ]
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "550d976d-6770-41e1-9b58-68ca365b97e6",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "List complaints with filters",
+      "url": "{{baseUrl}}/complaints?status=Submitted&priority=High&q=wifi",
+      "method": "GET",
+      "sortNum": 170000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "status",
+          "value": "Submitted",
+          "isPath": false
+        },
+        {
+          "name": "priority",
+          "value": "High",
+          "isPath": false
+        },
+        {
+          "name": "q",
+          "value": "wifi",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "30a68e54-5999-42bf-8515-00d9dae06c99",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Dashboard stats",
+      "url": "{{baseUrl}}/complaints/stats/summary",
+      "method": "GET",
+      "sortNum": 180000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "fa337d9d-b4c0-4460-813c-cdf2e0802d85",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Complaint details",
+      "url": "{{baseUrl}}/complaints/1",
+      "method": "GET",
+      "sortNum": 190000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "b15131bb-6a0b-4ec6-abc1-0580618a6514",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Download evidence file",
+      "url": "{{baseUrl}}/complaints/10/evidence",
+      "method": "GET",
+      "sortNum": 200000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "5fbdc896-8622-4235-a02f-1b5ccd4ae766",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Update status (staff/admin)",
+      "url": "{{baseUrl}}/complaints/1/status",
+      "method": "PUT",
+      "sortNum": 210000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Resolved\",\n  \"remarks\": \"Fixed the router\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "a27a892a-c248-4532-bca5-c50581df4a1a",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Assign complaint (admin)",
+      "url": "{{baseUrl}}/complaints/6/assign",
+      "method": "PUT",
+      "sortNum": 220000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"department_id\": 2,\n  \"staff_id\": 2\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "096b02c4-4daa-4f3a-a2f2-f4a123a0afd5",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "51cdf7c2-bfb7-430a-9b89-1fe159eb74cb",
+      "name": "Give feedback (student)",
+      "url": "{{baseUrl}}/complaints/3/feedback",
+      "method": "POST",
+      "sortNum": 230000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Great service\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "7d3b4589-7b62-4466-b549-211fd5cb6377",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "be9fd9f6-d063-4da1-bf5b-70421018f78b",
+      "name": "List notifications",
+      "url": "{{baseUrl}}/notifications",
+      "method": "GET",
+      "sortNum": 250000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "b188b385-9c59-4dfc-8d26-85b9b349bfad",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "be9fd9f6-d063-4da1-bf5b-70421018f78b",
+      "name": "Mark one as read",
+      "url": "{{baseUrl}}/notifications/1/read",
+      "method": "PUT",
+      "sortNum": 260000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "2964f4f7-2508-4ce5-abec-5bb48c5bc3fd",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "be9fd9f6-d063-4da1-bf5b-70421018f78b",
+      "name": "Mark all as read",
+      "url": "{{baseUrl}}/notifications/read-all",
+      "method": "PUT",
+      "sortNum": 270000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "7a7a6d89-51d7-476c-bec6-9fa48a44c114",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "List users",
+      "url": "{{baseUrl}}/admin/users?role=staff",
+      "method": "GET",
+      "sortNum": 290000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "role",
+          "value": "staff",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "5154dc60-3cb9-44f2-8b9b-06a98e6f1fdd",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Create staff",
+      "url": "{{baseUrl}}/admin/users",
+      "method": "POST",
+      "sortNum": 300000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"New Staff\",\n  \"email\": \"newstaff@campuscare.edu\",\n  \"password\": \"secret123\",\n  \"role\": \"staff\",\n  \"department_id\": 1,\n  \"designation\": \"Technician\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "63fec709-f0df-45fc-b2e5-0bf1061295cf",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Update user",
+      "url": "{{baseUrl}}/admin/users/2",
+      "method": "PUT",
+      "sortNum": 310000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Ahmed Raza\",\n  \"phone\": \"0300-0000002\",\n  \"is_active\": true,\n  \"department_id\": 1,\n  \"designation\": \"Network Engineer\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "f04dde4a-08e4-4d26-9d98-08ad4129ca18",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Delete user (change the id)",
+      "url": "{{baseUrl}}/admin/users/9",
+      "method": "DELETE",
+      "sortNum": 320000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "b7047216-31ea-48f5-b083-9e7fceaebf1e",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "List departments",
+      "url": "{{baseUrl}}/admin/departments",
+      "method": "GET",
+      "sortNum": 330000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "765ff89f-cd18-40f5-9786-5df74c9d3953",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Create department",
+      "url": "{{baseUrl}}/admin/departments",
+      "method": "POST",
+      "sortNum": 340000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"department_name\": \"Sports\",\n  \"description\": \"Sports facilities\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "315b4ec1-bb7d-4ada-8ad0-2b80280aca0b",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Update department",
+      "url": "{{baseUrl}}/admin/departments/1",
+      "method": "PUT",
+      "sortNum": 350000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"department_name\": \"IT\",\n  \"description\": \"Networks and labs\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "10e71233-ea3f-4346-bc15-6b2998df88e0",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Delete department (change the id)",
+      "url": "{{baseUrl}}/admin/departments/9",
+      "method": "DELETE",
+      "sortNum": 360000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "761e1a48-3ad9-44c0-a7c6-8fe8896c2a22",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "List categories",
+      "url": "{{baseUrl}}/admin/categories",
+      "method": "GET",
+      "sortNum": 370000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "e50d4e8b-43fe-489d-b89e-5fd0f15e1036",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Create category",
+      "url": "{{baseUrl}}/admin/categories",
+      "method": "POST",
+      "sortNum": 380000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"category_name\": \"Sports\",\n  \"description\": \"Ground issues\",\n  \"default_department_id\": 4\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "42683ab3-ccaf-4f57-aa80-68622176e8f9",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Delete category (change the id)",
+      "url": "{{baseUrl}}/admin/categories/11",
+      "method": "DELETE",
+      "sortNum": 390000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "46f688cc-705f-447d-9805-10fdfe66d712",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Reports",
+      "url": "{{baseUrl}}/admin/reports",
+      "method": "GET",
+      "sortNum": 400000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "4310d380-2455-4021-aaff-9dbaace20770",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Get settings",
+      "url": "{{baseUrl}}/admin/settings",
+      "method": "GET",
+      "sortNum": 410000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    },
+    {
+      "_id": "74b535ec-de5a-4996-ad0e-ea5ac9db5ce3",
+      "colId": "2d277893-7cc8-4666-99c4-fa1276f63a14",
+      "containerId": "cb0cb577-7c4a-440c-8c66-a6c39fbbb37e",
+      "name": "Save settings",
+      "url": "{{baseUrl}}/admin/settings",
+      "method": "PUT",
+      "sortNum": 420000,
+      "created": "2026-12-18T09:54:00.968Z",
+      "modified": "2026-12-18T09:54:00.968Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"site_name\": \"CampusCare\",\n  \"contact_email\": \"support@campuscare.edu\",\n  \"allow_registration\": true\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - CampusCare</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <div class="page-banner"><div class="container"><h1>Contact Us</h1>
+    <p class="muted">Questions about CampusCare? Send us a message.</p></div></div>
+
+  <div class="content-narrow">
+    <div class="card">
+      <p class="muted">Support email: <strong id="contactEmail">support@campuscare.edu</strong></p>
+      <div id="contactAlert" class="alert hidden"></div>
+      <form id="contactForm" novalidate>
+        <div class="form-group"><label for="cName">Your name</label><input type="text" id="cName"></div>
+        <div class="form-group"><label for="cEmail">Email</label><input type="email" id="cEmail"></div>
+        <div class="form-group"><label for="cMessage">Message</label><textarea id="cMessage"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+      <p class="muted small" style="margin-top:1rem">Note: this demo form validates your input but does not send real email.</p>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/public.js"></script>
+  <script>
+    // Show the contact email set by the admin in Settings
+    fetch('/api/public/settings').then((r) => r.json()).then((s) => {
+      if (s.contact_email) document.getElementById('contactEmail').textContent = s.contact_email;
+    }).catch(() => {});
+
+    document.getElementById('contactForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const alertBox = document.getElementById('contactAlert');
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const message = document.getElementById('cMessage').value.trim();
+
+      alertBox.classList.remove('hidden', 'alert-success', 'alert-error');
+      if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
+        alertBox.classList.add('alert-error');
+        alertBox.textContent = 'Please enter your name, a valid email and a message of at least 10 characters.';
+        return;
+      }
+      alertBox.classList.add('alert-success');
+      alertBox.textContent = 'Thank you, ' + name + '! Your message has been received.';
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>

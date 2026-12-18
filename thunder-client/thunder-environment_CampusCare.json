@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "742bb45f-1df1-4be5-9392-bf51371949a7",
+    "name": "CampusCare",
+    "default": true,
+    "global": false,
+    "local": false,
+    "sortNum": 10000,
+    "created": "2026-12-18T09:54:00.968Z",
+    "modified": "2026-12-18T09:54:00.968Z",
+    "data": [
+      {
+        "name": "baseUrl",
+        "value": "http://localhost:3000/api"
+      },
+      {
+        "name": "token",
+        "value": ""
+      }
+    ]
+  }
+]
